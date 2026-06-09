@@ -1,0 +1,18 @@
+detector:
+  weights: models/yolov8s.pt
+  conf: 0.55
+  iou: 0.5
+  frame_skip: 3          # process every Nth frame; tracker interpolates gaps
+
+roi:
+  # Pixel coordinates of the nest entrance polygon.
+  # Run scripts/setup_roi.py to set these interactively.
+  polygon: []            # e.g. [[450,300],[550,300],[550,380],[450,380]]
+
+tracking:
+  debounce_frames: 5     # consecutive frames required to confirm a state change
+
+output:
+  dir: output/
+  clip_before_sec: 5
+  clip_after_sec: 10
