@@ -20,25 +20,33 @@ class Clipper:
     def extract(
         self,
         video_path: str | Path,
-        timestamp_sec: float,
+        start_sec: float,
+        end_sec: float,
         output_path: str | Path,
-    ) -> Path:
+    ) -> Path | None:
         """
-        Extract a clip around `timestamp_sec` using stream-copy (no re-encode).
-        Returns the output path.
-        """
-        start = max(0.0, timestamp_sec - self._before)
-        duration = self._before + self._after
+        Extract the segment [start_sec, end_sec] from *video_path* using
+        FFmpeg stream-copy (no re-encode — fast and lossless).
 
+        Returns the output Path on success, or None if the source is an
+        RTSP URL (live mode has no seekable source — skipped silently).
+        """
+        video_path = str(video_path)
+
+        # Live RTSP streams are not seekable; skip silently.
+        if video_path.lower().startswith("rtsp://"):
+            return None
+
+        start_sec = max(0.0, start_sec)
         output_path = Path(output_path)
         output_path.parent.mkdir(parents=True, exist_ok=True)
 
         cmd = [
             "ffmpeg",
-            "-y",               # overwrite without prompt
-            "-ss", f"{start:.3f}",
-            "-i", str(video_path),
-            "-t", f"{duration:.3f}",
+            "-y",                           # overwrite without prompt
+            "-ss", f"{start_sec:.3f}",
+            "-i", video_path,
+            "-to", f"{end_sec:.3f}",
             "-c", "copy",
             "-avoid_negative_ts", "1",
             str(output_path),
@@ -49,3 +57,19 @@ class Clipper:
                 f"ffmpeg clip extraction failed:\n{result.stderr.decode()}"
             )
         return output_path
+
+    def extract_around(
+        self,
+        video_path: str | Path,
+        timestamp_sec: float,
+        output_path: str | Path,
+    ) -> Path | None:
+        """
+        Convenience wrapper: extract a window centred on *timestamp_sec*
+        using the before/after margins set at construction time.
+
+        Returns the output Path, or None for RTSP sources.
+        """
+        start = max(0.0, timestamp_sec - self._before)
+        end = timestamp_sec + self._after
+        return self.extract(video_path, start, end, output_path)

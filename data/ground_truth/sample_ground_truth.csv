@@ -1,0 +1,26 @@
+# Ground truth CSV for BirdLog Phase 1-T evaluation
+#
+# HOW TO CREATE YOUR OWN FILE:
+#   1. Open your video in VLC (View > Status Bar shows current time, or use
+#      Tools > Media Information > Statistics for the exact position in seconds).
+#   2. Watch the video and pause on each moment a bird enters or leaves the nest.
+#   3. Note the timestamp in seconds (e.g. 312.5) and whether it was an entry
+#      or an exit.
+#   4. Create a new CSV file named after the video, e.g.:
+#        data/ground_truth/nest_2026-06-01_10h.csv
+#   5. Fill in the columns below, one row per event.
+#
+# COLUMNS:
+#   video_file    — filename of the source video (must match the value in
+#                   output/events.csv exactly, e.g. "nest_2026-06-01_10h.mp4")
+#   event_type    — "entry" (bird arrives at nest) or "exit" (bird leaves)
+#   timestamp_sec — seconds from the start of the video (decimals are fine)
+#
+# TIP: You do not need to label the entire video — labeling one representative
+# hour is enough to get a meaningful precision/recall score.
+#
+video_file,event_type,timestamp_sec
+sample_REPLACE_ME.mp4,entry,100.0
+sample_REPLACE_ME.mp4,exit,250.0
+sample_REPLACE_ME.mp4,entry,500.0
+sample_REPLACE_ME.mp4,exit,740.5
