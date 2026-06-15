@@ -64,11 +64,11 @@ def test_extract_clamps_negative_start_to_zero(tmp_path):
 
 def test_extract_raises_on_ffmpeg_failure(tmp_path):
     out = tmp_path / "clip.mp4"
+    c = Clipper()  # autouse fixture provides returncode=0 here
     fail = MagicMock()
     fail.returncode = 1
     fail.stderr = b"some ffmpeg error"
     with patch("subprocess.run", return_value=fail):
-        c = Clipper()
         with pytest.raises(RuntimeError, match="ffmpeg clip extraction failed"):
             c.extract("video.mp4", 0.0, 10.0, str(out))
 
