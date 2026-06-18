@@ -9,9 +9,11 @@ Usage:
 Controls:
     Left-click    Add a polygon vertex
     Right-click   Remove the last vertex
-    c             Confirm and save polygon to config
+    Enter         Confirm and save polygon to config
+    Escape        Cancel without saving
+    c             Confirm and save polygon to config (alias for Enter)
     r             Reset all vertices
-    q             Quit without saving
+    q             Quit without saving (alias for Escape)
 """
 
 from __future__ import annotations
@@ -64,7 +66,7 @@ def draw_overlay(frame: np.ndarray, points: list[tuple[int, int]]) -> np.ndarray
     instructions = [
         "Left-click: add vertex",
         "Right-click: remove last",
-        "[c] confirm  [r] reset  [q] quit",
+        "[Enter/c] confirm  [r] reset  [Esc/q] quit",
         f"Vertices: {len(points)}",
     ]
     y_offset = 20
@@ -97,14 +99,20 @@ def main() -> None:
     cv2.namedWindow(window, cv2.WINDOW_NORMAL)
     cv2.setMouseCallback(window, on_mouse)
 
-    print("Draw the nest entrance polygon. Press [c] to confirm, [q] to quit without saving.")
+    print(
+        "Draw the nest entrance polygon. "
+        "Press Enter (or c) to confirm, Escape (or q) to quit without saving."
+    )
+
+    CONFIRM_KEYS = {13, ord("c")}   # 13 = Enter / Return
+    CANCEL_KEYS  = {27, ord("q")}   # 27 = Escape
 
     while True:
         display = draw_overlay(frame, points)
         cv2.imshow(window, display)
         key = cv2.waitKey(30) & 0xFF
 
-        if key == ord("c"):
+        if key in CONFIRM_KEYS:
             if len(points) < 3:
                 print("Need at least 3 vertices to define a polygon.")
                 continue
@@ -117,7 +125,7 @@ def main() -> None:
         elif key == ord("r"):
             points.clear()
             print("Points reset.")
-        elif key == ord("q"):
+        elif key in CANCEL_KEYS:
             print("Quit without saving.")
             break
 

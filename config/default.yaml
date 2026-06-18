@@ -16,3 +16,12 @@ output:
   dir: output/
   clip_before_sec: 5
   clip_after_sec: 10
+
+data:
+  raw_dir: data/raw
+  crops_dir: data/crops
+  labeled_dir: data/labeled
+
+live:
+  reconnect_attempts: 5
+  reconnect_delay_sec: 3

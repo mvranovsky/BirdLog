@@ -10,3 +10,6 @@ numpy>=1.24.0
 shapely>=2.0.0
 pyyaml>=6.0
 pillow>=10.0.0
+scikit-learn>=1.4.0
+streamlit>=1.35.0
+pandas>=2.0.0

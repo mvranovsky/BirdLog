@@ -69,8 +69,8 @@ def main() -> None:
     if not Path(output_dir).is_absolute():
         cfg["output"]["dir"] = str(project_root / output_dir)
 
-    pipeline = Pipeline(args.video, cfg)
-    events = list(pipeline.run(extract_clips=not args.no_clips))
+    pipeline = Pipeline(cfg)
+    events = list(pipeline.run(args.video, extract_clips=not args.no_clips))
 
     print(f"\n[BirdLog] {len(events)} event(s) detected.")
     if events:
